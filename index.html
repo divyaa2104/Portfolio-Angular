@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="portfolioApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dark-text.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-messages.min.js"></script>
+    <script src="app/app.module.js"></script>
+</head>
+<body ng-controller="SectionsController">
+
+    <nav class="navbar">
+        <div class="logo">My Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="" ng-click="scrollTo('home')">Home</a></li>
+            <li><a href="" ng-click="scrollTo('education')">Education</a></li>
+            <li><a href="" ng-click="scrollTo('hobbies')">Hobbies</a></li>
+            <li><a href="" ng-click="scrollTo('skills')">Skills</a></li>
+            <li><a href="" ng-click="scrollTo('projects')">Projects</a></li>
+            <li><a href="" ng-click="scrollTo('certificates')">Certificates</a></li>
+            <li><a href="" ng-click="scrollTo('contact')">Contact</a></li>
+        </ul>
+    </nav>
+    <section id="home" class="hero section">
+        <div class="hero-content">
+            <div class="profile-photo-container">
+                <img src="my_pic.jpg" alt="Divya professional photo" class="profile-photo">
+            </div>
+            <h1>Hello, I'm Divya Bharambe</h1>
+            <p>A passionate Engineer focused on Web Development.</p>
+            <a href="" ng-click="scrollTo('projects')" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="education" class="section alt-section">
+        <h2>📚 Education</h2>
+        <div class="education-item">
+            <h3>B.Tech</h3>
+            <p>Pimpri Chinchwad University | 2023 - 2027</p>
+        </div>
+        <div class="education-item">
+            <h3>Secondary Schooling</h3>
+            <p>Royal College | 2022</p>
+        </div>
+    </section>
+
+    <section id="hobbies" class="section">
+        <h2>🎨 Hobbies</h2>
+        <div class="hobbies-grid">
+            <div class="hobby-item">
+                <img src="tech_blog.png" alt="Reading Tech Blogs">
+                <p>Reading Tech Blogs</p>
+            </div>
+            <div class="hobby-item">
+                <img src="coding.png" alt="Coding Challenges">
+                <p>Coding Challenges</p>
+            </div>
+            <div class="hobby-item">
+                <img src="photography.png" alt="Photography">
+                <p>Photography</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section alt-section">
+        <h2>🛠️ Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li>HTML5, CSS3, JavaScript (ES6+)</li>
+                    <li>Python, SQL</li>
+                    <li>React, Git, Docker</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Soft Skills</h3>
+                <ul>
+                    <li>Project Management</li>
+                    <li>Critical Thinking</li>
+                    <li>Client Communication</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>🚀 Projects</h2>
+        <div class="project-card">
+            <h3>Project Title 1: E-commerce Platform</h3>
+            <p>A full-stack e-commerce site built with React and Node.js. My role included front-end development and API integration.</p>
+            <a href="#" target="_blank" class="project-link btn">View Project</a>
+        </div>
+        <div class="project-card">
+            <h3>Project Title 2: Data Analysis Dashboard</h3>
+            <p>An interactive data visualization tool using Python and Pandas. Focused on cleaning and presenting complex datasets.</p>
+            <a href="#" target="_blank" class="project-link btn">View Project</a>
+        </div>
+    </section>
+
+    <section id="certificates" class="section alt-section">
+        <h2>🏆 Certificates</h2>
+        <div class="certificate-gallery">
+            <img src="Cert1.jpeg" alt="Software Engineering" class="certificate-image">
+            <img src="Cert2.jpeg" alt="Blockchain" class="certificate-image">
+        </div>
+        <p style="text-align: center; margin-top: 20px;">Proof of my completed courses and qualifications.</p>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>📧 Contact Me</h2>
+        <form name="contactForm" ng-submit="submitForm(contactForm.$valid)" novalidate>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" ng-model="formData.name" required minlength="2">
+                <div ng-messages="contactForm.name.$error" ng-if="contactForm.name.$touched" class="error-message">
+                    <div ng-message="required">Name is required</div>
+                    <div ng-message="minlength">Name must be at least 2 characters</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" ng-model="formData.email" required ng-pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/">
+                <div ng-messages="contactForm.email.$error" ng-if="contactForm.email.$touched" class="error-message">
+                    <div ng-message="required">Email is required</div>
+                    <div ng-message="email">Please enter a valid email address</div>
+                    <div ng-message="pattern">Please enter a valid email address</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" ng-model="formData.message" rows="6" required minlength="10"></textarea>
+                <div ng-messages="contactForm.message.$error" ng-if="contactForm.message.$touched" class="error-message">
+                    <div ng-message="required">Message is required</div>
+                    <div ng-message="minlength">Message must be at least 10 characters</div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn send-btn" ng-disabled="contactForm.$invalid">Send Message</button>
+            
+            <div ng-show="messageSent" class="success-message">
+                <i class="fas fa-check-circle"></i> Message sent successfully! Thank you for contacting me.
+            </div>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Divya. All rights reserved.</p>
+        <div class="social-links">
+            <a href="https://in.linkedin.com/in/divya-bharambe-558253286" target="_blank" aria-label="LinkedIn Profile">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.instagram.com/d__0304" target="_blank" aria-label="Instagram Profile">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
